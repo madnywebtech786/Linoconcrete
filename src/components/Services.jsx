@@ -3,7 +3,16 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { FiArrowRight, FiLayers, FiDroplet, FiGrid, FiStar, FiWind, FiBox } from "react-icons/fi";
+import {
+  FiArrowRight,
+  FiLayers,
+  FiDroplet,
+  FiGrid,
+  FiStar,
+  FiWind,
+  FiBox,
+} from "react-icons/fi";
+import Image from "next/image";
 
 const services = [
   {
@@ -20,7 +29,7 @@ const services = [
       "Foundation Work",
       "Sidewalks & Patios",
     ],
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
+    image: "/images/services/Placing & Finishing.webp",
     color: "#036bc2",
   },
   {
@@ -37,7 +46,7 @@ const services = [
       "Interior & Exterior",
       "Sealed Protection",
     ],
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070",
+    image: "/images/services/Acid-Stained Flooring.webp",
     color: "#3fc5ff",
   },
   {
@@ -54,7 +63,7 @@ const services = [
       "Walkways",
       "Natural Textures",
     ],
-    image: "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
+    image: "/images/services/Exposed Aggregate.webp",
     color: "#043488",
   },
   {
@@ -71,7 +80,7 @@ const services = [
       "Wood Textures",
       "Custom Colors",
     ],
-    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2070",
+    image: "/images/services/Stamp Concrete.webp",
     color: "#036bc2",
   },
   {
@@ -88,7 +97,7 @@ const services = [
       "Weather Resistant",
       "Cost Effective",
     ],
-    image: "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
+    image: "/images/services/Broom Finishing.webp",
     color: "#3fc5ff",
   },
   {
@@ -105,7 +114,7 @@ const services = [
       "Metallic Finishes",
       "Chemical Resistant",
     ],
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070",
+    image: "/images/services/Epoxy Concrete.webp",
     color: "#043488",
   },
 ];
@@ -140,8 +149,14 @@ export default function Services() {
     >
       {/* Background Decorations */}
       <div className="absolute inset-0 gradient-bg-mesh" />
-      <div className="absolute top-20 right-10 w-64 h-64 border border-[#036bc2]/10 rounded-full hidden lg:block animate-spin" style={{ animationDuration: '30s' }} />
-      <div className="absolute bottom-20 left-10 w-48 h-48 border border-[#3fc5ff]/10 rounded-full hidden lg:block animate-spin" style={{ animationDuration: '25s', animationDirection: 'reverse' }} />
+      <div
+        className="absolute top-20 right-10 w-64 h-64 border border-[#036bc2]/10 rounded-full hidden lg:block animate-spin"
+        style={{ animationDuration: "30s" }}
+      />
+      <div
+        className="absolute bottom-20 left-10 w-48 h-48 border border-[#3fc5ff]/10 rounded-full hidden lg:block animate-spin"
+        style={{ animationDuration: "25s", animationDirection: "reverse" }}
+      />
 
       <div className="max-w-7xl mx-auto px-6 relative">
         {/* Section Header */}
@@ -170,8 +185,8 @@ export default function Services() {
             variants={itemVariants}
             className="text-lg text-gray-600 max-w-2xl mx-auto"
           >
-            From classic finishes to decorative masterpieces, we offer comprehensive
-            concrete solutions tailored to your vision and budget.
+            From classic finishes to decorative masterpieces, we offer
+            comprehensive concrete solutions tailored to your vision and budget.
           </motion.p>
         </motion.div>
 
@@ -194,11 +209,14 @@ export default function Services() {
             >
               {/* Background Image with Overlay */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${service.image})` }}
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  width={600}
+                  height={600}
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#043488]/95 via-[#036bc2]/80 to-[#036bc2]/60" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#043488]/95 via-[#036bc2]/80 to-[#036bc2]/60" />
               </div>
 
               {/* Content */}
@@ -221,21 +239,27 @@ export default function Services() {
                 {/* Title & Description */}
                 <h3
                   className={`text-2xl font-bold mb-2 transition-colors duration-300 ${
-                    hoveredService === service.id ? "text-white" : "text-gray-900"
+                    hoveredService === service.id
+                      ? "text-white"
+                      : "text-gray-900"
                   }`}
                 >
                   {service.title}
                 </h3>
                 <p
                   className={`text-sm mb-4 transition-colors duration-300 ${
-                    hoveredService === service.id ? "text-[#3fc5ff]" : "text-[#036bc2]"
+                    hoveredService === service.id
+                      ? "text-[#3fc5ff]"
+                      : "text-[#036bc2]"
                   }`}
                 >
                   {service.shortDesc}
                 </p>
                 <p
                   className={`leading-relaxed mb-6 flex-grow transition-colors duration-300 ${
-                    hoveredService === service.id ? "text-white/80" : "text-gray-600"
+                    hoveredService === service.id
+                      ? "text-white/80"
+                      : "text-gray-600"
                   }`}
                 >
                   {service.description}
@@ -247,12 +271,16 @@ export default function Services() {
                     <div
                       key={idx}
                       className={`flex items-center gap-2 text-sm transition-colors duration-300 ${
-                        hoveredService === service.id ? "text-white/90" : "text-gray-600"
+                        hoveredService === service.id
+                          ? "text-white/90"
+                          : "text-gray-600"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          hoveredService === service.id ? "bg-[#3fc5ff]" : "bg-[#036bc2]"
+                          hoveredService === service.id
+                            ? "bg-[#3fc5ff]"
+                            : "bg-[#036bc2]"
                         }`}
                       />
                       {feature}
@@ -322,7 +350,10 @@ export default function Services() {
           <p className="text-gray-600 mb-6">
             Not sure which service is right for you?
           </p>
-          <a href="#contact" className="btn-primary inline-flex items-center gap-2">
+          <a
+            href="#contact"
+            className="btn-primary inline-flex items-center gap-2"
+          >
             <span>Get Expert Consultation</span>
             <FiArrowRight />
           </a>

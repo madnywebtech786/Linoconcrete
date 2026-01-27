@@ -98,7 +98,7 @@ export default function About() {
                   className="aspect-[4/5] bg-cover bg-center"
                   style={{
                     backgroundImage:
-                      "url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070')",
+                      "url('/images/about-large.webp')",
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#043488]/60 via-transparent to-transparent" />
@@ -130,7 +130,7 @@ export default function About() {
                   className="w-full h-full bg-cover bg-center"
                   style={{
                     backgroundImage:
-                      "url('https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070')",
+                      "url('/images/about-small.webp')",
                   }}
                 />
               </motion.div>

@@ -3,7 +3,7 @@ export const servicesData = {
     slug: "placing-finishing",
     title: "Placing & Finishing Concrete",
     shortDesc: "Expert concrete placement and finishing",
-    heroImage: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
+    heroImage: "/images/services/Placing & Finishing.webp",
     description:
       "Professional concrete placement with precision finishing techniques. From foundations to flatwork, we deliver smooth, durable surfaces that stand the test of time.",
     fullDescription: `With over 26 years of experience, Lino Concrete has perfected the art of concrete placing and finishing. Our expert team combines traditional craftsmanship with modern techniques to deliver exceptional results on every project.
@@ -55,11 +55,7 @@ export const servicesData = {
         description: "Proper curing and sealing for maximum longevity",
       },
     ],
-    gallery: [
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
-      "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
-      "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
-    ],
+
     faqs: [
       {
         question: "How long does concrete take to cure?",
@@ -75,7 +71,7 @@ export const servicesData = {
     slug: "acid-stained-flooring",
     title: "Acid-Stained Flooring",
     shortDesc: "Unique artistic concrete finishes",
-    heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070",
+    heroImage: "/images/services/Acid-Stained Flooring.webp",
     description:
       "Transform ordinary concrete into extraordinary art with our acid-staining services. Each floor becomes a unique masterpiece with rich, variegated colors.",
     fullDescription: `Acid-stained concrete flooring is a stunning way to transform your space with unique, artistic patterns and rich colors. Unlike paint or coatings, acid stains chemically react with the concrete to create permanent, variegated tones that won't chip, peel, or fade.
@@ -127,11 +123,7 @@ export const servicesData = {
         description: "Protective sealer application for durability and shine",
       },
     ],
-    gallery: [
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070",
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
-    ],
+
     faqs: [
       {
         question: "How long does acid staining last?",
@@ -147,7 +139,7 @@ export const servicesData = {
     slug: "exposed-aggregate",
     title: "Exposed Aggregate",
     shortDesc: "Natural stone beauty revealed",
-    heroImage: "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
+    heroImage: "/images/services/Exposed Aggregate.webp",
     description:
       "Reveal the natural beauty beneath the surface. Our exposed aggregate finishes showcase decorative stones and pebbles for stunning, slip-resistant surfaces.",
     fullDescription: `Exposed aggregate concrete is a beautiful and practical finish that reveals the natural stones and aggregates within the concrete mix. This technique creates a textured, slip-resistant surface that's both functional and visually appealing.
@@ -199,11 +191,7 @@ export const servicesData = {
         description: "Thorough cleaning and protective sealer application",
       },
     ],
-    gallery: [
-      "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
-      "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
-    ],
+
     faqs: [
       {
         question: "Is exposed aggregate slippery when wet?",
@@ -219,7 +207,7 @@ export const servicesData = {
     slug: "stamp-concrete",
     title: "Stamped Concrete",
     shortDesc: "Premium decorative patterns",
-    heroImage: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2070",
+    heroImage: "/images/services/Stamp Concrete.webp",
     description:
       "Achieve the look of natural stone, brick, or slate at a fraction of the cost. Our stamped concrete adds elegance and value to any property.",
     fullDescription: `Stamped concrete offers the luxurious appearance of natural stone, brick, slate, or even wood at a fraction of the cost. This versatile finishing technique transforms ordinary concrete into stunning decorative surfaces that enhance your property's curb appeal and value.
@@ -271,11 +259,7 @@ export const servicesData = {
         description: "High-quality sealer for color protection and durability",
       },
     ],
-    gallery: [
-      "https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2070",
-      "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
-    ],
+
     faqs: [
       {
         question: "How does stamped concrete compare to pavers?",
@@ -291,7 +275,7 @@ export const servicesData = {
     slug: "broom-finishing",
     title: "Broom Finishing",
     shortDesc: "Functional textured surfaces",
-    heroImage: "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
+    heroImage: "/images/services/Broom Finishing.webp",
     description:
       "Classic broom finish provides excellent traction and timeless appeal. Perfect for driveways, sidewalks, and high-traffic areas requiring slip resistance.",
     fullDescription: `Broom finishing is a time-tested concrete finishing technique that creates a textured, slip-resistant surface with clean, straight lines. This practical and attractive finish is ideal for areas where traction is important, such as driveways, sidewalks, and exterior stairs.
@@ -343,11 +327,7 @@ export const servicesData = {
         description: "Proper curing for maximum strength and durability",
       },
     ],
-    gallery: [
-      "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
-      "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
-    ],
+
     faqs: [
       {
         question: "Is broom finish suitable for driveways?",
@@ -363,7 +343,7 @@ export const servicesData = {
     slug: "epoxy-concrete",
     title: "Epoxy Concrete Flooring",
     shortDesc: "Industrial-strength flooring",
-    heroImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070",
+    heroImage: "/images/services/Epoxy Concrete.webp",
     description:
       "High-performance epoxy coatings for garages, warehouses, and commercial spaces. Durable, chemical-resistant, and available in stunning metallic finishes.",
     fullDescription: `Epoxy concrete flooring provides an ultra-durable, chemical-resistant surface that's perfect for garages, warehouses, showrooms, and commercial spaces. This high-performance coating system creates a seamless, easy-to-clean surface that can withstand heavy traffic and harsh conditions.
@@ -414,11 +394,6 @@ export const servicesData = {
         title: "Top Coat",
         description: "Protective clear coat for maximum durability",
       },
-    ],
-    gallery: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070",
-      "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2070",
     ],
     faqs: [
       {

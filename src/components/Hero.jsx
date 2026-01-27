@@ -17,7 +17,7 @@ const slides = [
     subtitle: "With Premium Concrete Solutions",
     description:
       "Calgary's trusted concrete experts delivering exceptional craftsmanship for over 26 years. From stunning stamped patios to durable commercial flooring.",
-    image: "https://images.unsplash.com/photo-1590496793929-36417d3117de?q=80&w=2070",
+    image: "/images/slide1.webp",
     cta: "Explore Our Work",
   },
   {
@@ -26,7 +26,7 @@ const slides = [
     subtitle: "Stunning Stamped & Stained Concrete",
     description:
       "Elevate your property with our artistic concrete finishes. Custom patterns, colors, and textures that transform ordinary surfaces into extraordinary features.",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070",
+    image: "/images/slide2.webp",
     cta: "View Gallery",
   },
   {
@@ -35,7 +35,7 @@ const slides = [
     subtitle: "Commercial & Residential Epoxy Flooring",
     description:
       "High-performance epoxy solutions for garages, warehouses, and commercial spaces. Durable, beautiful, and built to last.",
-    image: "https://images.unsplash.com/photo-1541123603104-512919d6a96c?q=80&w=2070",
+    image: "/images/slide3.webp",
     cta: "Get Started",
   },
 ];
