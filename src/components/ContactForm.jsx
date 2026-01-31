@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   FiSend,
   FiPhone,
@@ -66,6 +66,22 @@ export default function ContactForm() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
+
+  // files state holds objects: { id, file, previewUrl }
+  const [files, setFiles] = useState([]);
+  const [fileError, setFileError] = useState(""); // for invalid file messages
+  const fileInputRef = useRef(null);
+  const [isDragActive, setIsDragActive] = useState(false);
+
+  useEffect(() => {
+    // cleanup on unmount: revoke object URLs
+    return () => {
+      files.forEach((f) => {
+        if (f.previewUrl) URL.revokeObjectURL(f.previewUrl);
+      });
+    };
+  }, [files]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -91,27 +107,140 @@ export default function ContactForm() {
     });
   };
 
+  // Helper: allow only images and PDFs
+  function isValidFileType(file) {
+    if (!file) return false;
+    const t = (file.type || "").toLowerCase();
+    if (t.startsWith("image/") || t === "application/pdf") return true;
+    // fallback: check extension if file.type empty
+    const name = (file.name || "").toLowerCase();
+    if (/\.(jpg|jpeg|png|gif|webp|svg)$/i.test(name)) return true;
+    if (name.endsWith(".pdf")) return true;
+    return false;
+  }
+
+  const normalizeAndAddFiles = (incomingFiles) => {
+    if (!incomingFiles || incomingFiles.length === 0) return;
+
+    const invalidFiles = [];
+    const normalized = [];
+
+    Array.from(incomingFiles).forEach((file, idx) => {
+      if (!isValidFileType(file)) {
+        invalidFiles.push(file.name || "Unknown file");
+        return;
+      }
+      normalized.push({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}_${file.name}`,
+        file,
+        previewUrl: file.type?.startsWith?.("image/") ? URL.createObjectURL(file) : null,
+      });
+    });
+
+    if (invalidFiles.length) {
+      setFileError(`Invalid file type: ${invalidFiles.join(", ")} — only images and PDFs allowed.`);
+      // clear this message after a short period
+      setTimeout(() => setFileError(""), 5000);
+    }
+
+    if (normalized.length) {
+      setFiles((prev) => [...prev, ...normalized]);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    const incoming = Array.from(e.target.files || []);
+    if (!incoming.length) return;
+    normalizeAndAddFiles(incoming);
+
+    // reset input so same file can be selected again if needed
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const removeFile = (id) => {
+    setFiles((prev) => {
+      const toRemove = prev.find((p) => p.id === id);
+      if (toRemove?.previewUrl) URL.revokeObjectURL(toRemove.previewUrl);
+      return prev.filter((p) => p.id !== id);
+    });
+  };
+
+  // Drag & drop handlers
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragActive(true);
+  };
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragActive(false);
+  };
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragActive(false);
+    const dtFiles = e.dataTransfer?.files;
+    if (dtFiles && dtFiles.length) {
+      normalizeAndAddFiles(Array.from(dtFiles));
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      // Build FormData
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("email", formData.email);
+      payload.append("phone", formData.phone);
+      payload.append("service", formData.service);
+      payload.append("message", formData.message || "");
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-
-    // Reset after showing success
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        service: "",
-        message: "",
+      // Attach files (key = "attachments")
+      files.forEach((f) => {
+        payload.append("attachments", f.file);
       });
-    }, 5000);
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        // IMPORTANT: do not set Content-Type; the browser will set it with the boundary
+        body: payload,
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to send message");
+      }
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+
+      // Reset after showing success
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          service: "",
+          message: "",
+        });
+        // revoke previews and clear file state
+        files.forEach((f) => {
+          if (f.previewUrl) URL.revokeObjectURL(f.previewUrl);
+        });
+        setFiles([]);
+      }, 5000);
+    } catch (err) {
+      console.error("Submit error:", err);
+      setSubmitError(err.message || "Unexpected error");
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -382,6 +511,85 @@ export default function ContactForm() {
                       className="input-field resize-none"
                     />
                   </div>
+
+                  {/* File attachments with drag & drop */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Attach files (images / PDF)
+                    </label>
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      multiple
+                      onChange={handleFileChange}
+                      className="hidden"
+                      id="file-input"
+                      accept="image/*,application/pdf"
+                    />
+
+                    <label
+                      htmlFor="file-input"
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      onDrop={handleDrop}
+                      className={`flex flex-col items-center justify-center gap-2 p-4 rounded-lg border-2 border-dashed cursor-pointer select-none ${
+                        isDragActive ? "border-[#036bc2] bg-[#f0fbff]" : "border-gray-200 bg-gray-50"
+                      }`}
+                    >
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-sm">
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                          <path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Click to add files or drag & drop here
+                      </div>
+                      <p className="text-xs text-gray-500">Allowed: images (jpg, png, gif, webp, svg) and PDFs.</p>
+                    </label>
+
+                    {/* File error */}
+                    {fileError && (
+                      <div className="mt-2 text-sm text-red-600 bg-red-50 border border-red-100 p-2 rounded-md">
+                        {fileError}
+                      </div>
+                    )}
+
+                    {/* Previews */}
+                    {files.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-3">
+                        {files.map((f) => (
+                          <div key={f.id} className="relative w-24 h-24 rounded-md overflow-hidden border border-gray-100 bg-gray-50 flex items-center justify-center">
+                            {f.previewUrl ? (
+                              <img src={f.previewUrl} alt={f.file.name} className="w-full h-full object-cover" />
+                            ) : (
+                              <div className="p-2 text-xs text-gray-700 text-center">
+                                <div className="font-semibold truncate w-20" title={f.file.name}>{f.file.name}</div>
+                                <div className="text-[10px] text-gray-500">{Math.round(f.file.size / 1024)} KB</div>
+                              </div>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => removeFile(f.id)}
+                              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white shadow flex items-center justify-center text-xs text-red-600"
+                              aria-label={`Remove ${f.file.name}`}
+                            >
+                              ×
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Error message */}
+                  {submitError && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="text-sm text-red-600 bg-red-50 border border-red-100 p-3 rounded-md"
+                    >
+                      {submitError}
+                    </motion.div>
+                  )}
 
                   {/* Submit Button */}
                   <motion.button
